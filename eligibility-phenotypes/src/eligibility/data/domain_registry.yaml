@@ -1,0 +1,110 @@
+# Domain Registry for Eligibility Criteria Classification
+# Version: 1.0
+#
+# This file contains pre-computed statistics and vocabularies
+# for the PMI-IDF classifier.
+
+version: "1.0"
+
+# PMI (Pointwise Mutual Information) scores
+# Maps tokens to their association scores with each family
+pmi_scores:
+  # Example entries - populate with trained values
+  age:
+    AGE: 2.5
+    DEMOGRAPHICS: 0.8
+  years:
+    AGE: 2.1
+    PRIOR_THERAPY: 0.3
+  old:
+    AGE: 1.8
+  diagnosis:
+    DIAGNOSIS: 2.3
+    COMORBIDITY: 1.2
+  cancer:
+    DIAGNOSIS: 1.9
+    PRIOR_THERAPY: 0.7
+  hemoglobin:
+    LAB_VALUE: 2.4
+    BIOMARKER: 0.5
+  creatinine:
+    LAB_VALUE: 2.2
+    ORGAN_FUNCTION: 1.1
+  pregnant:
+    PREGNANCY: 3.0
+  allergy:
+    ALLERGY: 2.8
+  allergic:
+    ALLERGY: 2.6
+
+# IDF (Inverse Document Frequency) scores
+# Higher values = more discriminative tokens
+idf_scores:
+  age: 1.2
+  years: 1.1
+  old: 1.3
+  diagnosis: 1.4
+  cancer: 1.5
+  hemoglobin: 2.1
+  creatinine: 2.0
+  pregnant: 2.3
+  pregnancy: 2.2
+  allergy: 2.4
+  allergic: 2.3
+  the: 0.1
+  and: 0.2
+  or: 0.2
+  with: 0.3
+
+# Domain-specific vocabularies
+vocabularies:
+  lab_tests:
+    - hemoglobin
+    - hematocrit
+    - creatinine
+    - bilirubin
+    - ALT
+    - AST
+    - platelet count
+    - white blood cell count
+    - neutrophil count
+    - lymphocyte count
+
+  biomarkers:
+    - HER2
+    - EGFR
+    - PD-L1
+    - BRCA1
+    - BRCA2
+    - ALK
+    - ROS1
+    - KRAS
+    - BRAF
+
+  medications:
+    - chemotherapy
+    - immunotherapy
+    - radiation
+    - surgery
+    - hormone therapy
+
+  conditions:
+    - diabetes
+    - hypertension
+    - heart failure
+    - renal impairment
+    - hepatic impairment
+    - HIV
+    - hepatitis
+
+# Patterns for specific families
+patterns:
+  AGE:
+    - '\d+\s*(?:years?|yo|y/?o)\s*(?:old|of age)?'
+    - '(?:age|aged)\s*[><=]+\s*\d+'
+    - 'between\s*\d+\s*and\s*\d+\s*years?'
+
+  LAB_VALUE:
+    - '(?:hemoglobin|hgb)\s*[><=]+\s*[\d.]+'
+    - '(?:creatinine|cr)\s*[><=]+\s*[\d.]+'
+    - '(?:platelet|plt)\s*(?:count)?\s*[><=]+\s*[\d.]+'

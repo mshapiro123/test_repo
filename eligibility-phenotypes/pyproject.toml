@@ -1,0 +1,80 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eligibility-phenotypes"
+version = "0.1.0"
+description = "Clinical trials eligibility criteria extraction and classification"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+keywords = ["clinical-trials", "eligibility-criteria", "nlp", "phenotypes"]
+
+dependencies = [
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+notebooks = [
+    "jupyter>=1.0",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+]
+llm = [
+    "anthropic>=0.18",
+    "openai>=1.0",
+]
+all = [
+    "eligibility-phenotypes[dev,notebooks,llm]",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/eligibility-phenotypes"
+Repository = "https://github.com/yourusername/eligibility-phenotypes"
+Issues = "https://github.com/yourusername/eligibility-phenotypes/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eligibility"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py39", "py310", "py311", "py312"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
